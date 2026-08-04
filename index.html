@@ -11,9 +11,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
-  --paper:#f3f2ec;--paper-deep:#eceada;--ink:#1d2433;--ink-soft:#4a5165;
-  --oxblood:#6b2130;--oxblood-deep:#521823;--marigold:#d08b12;--sage:#33684e;
-  --brick:#a03a2e;--rule:#d9d6c8;--card:#fbfaf6;
+  /* Plain, mostly-grayscale palette. --oxblood is the one heading/accent
+     color used throughout; everything else is background, text or a hairline
+     border. --brick is kept only for errors, which need to read as errors. */
+  --paper:#faf9f6;--paper-deep:#f1efe8;--ink:#1b1b1a;--ink-soft:#6b6b68;
+  --oxblood:#22405c;--oxblood-deep:#152a3c;--marigold:#dcd9cf;--sage:#22405c;
+  --brick:#a3352b;--rule:#e3e0d7;--card:#ffffff;
   --display:"Fraunces",serif;--body:"Source Sans 3",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;
   --maxw:1040px;
   --block-gap:1.6rem;
@@ -30,31 +33,32 @@ body{
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 a{color:var(--oxblood)}
+h1,h2,h3{color:var(--oxblood)}
 button{font-family:var(--mono);font-size:.85rem;font-weight:600;letter-spacing:.02em;cursor:pointer;border:none;background:var(--oxblood);color:var(--paper);padding:.75rem 1.4rem;border-radius:3px;transition:background .15s ease}
 button:hover{background:var(--oxblood-deep)}
-button:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+button:focus-visible{outline:2px solid var(--oxblood);outline-offset:2px}
 button.ghost{background:transparent;color:var(--oxblood);border:1px solid var(--oxblood)}
-button.ghost:hover{background:rgba(107,33,48,.07)}
+button.ghost:hover{background:rgba(34,64,92,.07)}
 button:disabled{opacity:.5;cursor:wait}
 select{font-family:var(--mono);font-size:.8rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:.6rem .7rem;max-width:100%}
-select:focus-visible{outline:2px solid var(--marigold);outline-offset:1px}
+select:focus-visible{outline:2px solid var(--oxblood);outline-offset:1px}
 
 /* ---------- masthead ---------- */
-.topbar{background:var(--ink);color:var(--paper-deep)}
+.topbar{background:var(--paper-deep);color:var(--ink-soft);border-bottom:1px solid var(--rule)}
 .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:.55rem 1.25rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
-.topbar a{color:var(--marigold);text-decoration:none;border-bottom:1px solid rgba(208,139,18,.45);padding-bottom:1px}
-.topbar a:hover{color:var(--paper)}
-.topbar .who{text-transform:uppercase;letter-spacing:.14em;color:#9aa0ae}
+.topbar a{color:var(--oxblood);text-decoration:none;border-bottom:1px solid rgba(34,64,92,.35);padding-bottom:1px}
+.topbar a:hover{color:var(--oxblood-deep)}
+.topbar .who{text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft)}
 
-.masthead{border-bottom:3px double var(--oxblood);background:repeating-linear-gradient(to bottom,transparent 0 30px,rgba(107,33,48,.08) 30px 31px),var(--paper-deep)}
+.masthead{border-bottom:1px solid var(--rule);background:var(--paper)}
 .masthead-inner{max-width:var(--maxw);margin:0 auto;padding:2.8rem 1.25rem 2rem}
-.masthead-title{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.masthead-title{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance;color:var(--oxblood)}
 
 /* short disclaimer strip — always on screen */
-.strip{position:sticky;top:0;z-index:40;background:#4a1520;color:#f6ecd9;border-bottom:1px solid rgba(255,255,255,.14)}
+.strip{position:sticky;top:0;z-index:40;background:var(--oxblood);color:var(--paper)}
 .strip-inner{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;font-size:.8rem;line-height:1.4}
-.strip-inner strong{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--marigold);margin-right:.5rem}
-.strip-inner a{color:#f6ecd9;text-decoration:underline;text-underline-offset:2px}
+.strip-inner strong{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--paper);margin-right:.5rem;opacity:.85}
+.strip-inner a{color:var(--paper);text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- entry ---------- */
 .entry{max-width:760px;margin:2.8rem auto;padding:0 1.25rem}
@@ -66,17 +70,15 @@ select:focus-visible{outline:2px solid var(--marigold);outline-offset:1px}
 .entry-line input::placeholder{color:#a9a698;font-size:1rem;font-family:var(--body)}
 .entry-hint{margin-top:.85rem;font-size:.9rem;color:var(--ink-soft);max-width:56ch}
 
-/* long disclaimer — shown before you start */
-.notice{max-width:760px;margin:2.4rem auto 0;padding:0 1.25rem}
-.notice-card{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--marigold);padding:1.5rem 1.6rem}
-.notice-card .tag{color:var(--brick)}
-.notice-card h2{font-family:var(--display);font-size:1.35rem;margin:.45rem 0 .7rem}
-.notice-card p{font-size:.95rem;max-width:62ch}
-.notice-card p+p{margin-top:.7rem}
-.notice-card ul{margin:.7rem 0 0;padding-left:1.1rem;font-size:.93rem;color:var(--ink-soft)}
-.notice-card li{margin:.3rem 0}
-.notice-contact{margin-top:1.1rem;border-top:1px solid var(--rule);padding-top:.9rem;font-size:.93rem}
-.notice-contact a{font-weight:600}
+/* disclaimer — shown once as a popup before you start */
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(27,27,26,.55);display:flex;align-items:center;justify-content:center;padding:1.25rem}
+.modal{width:100%;max-width:460px;background:var(--card);border:1px solid var(--rule);padding:1.7rem 1.7rem 1.5rem}
+.modal-eyebrow{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft)}
+.modal h2{font-family:var(--display);font-size:1.4rem;margin:.4rem 0 .8rem}
+.modal p{font-size:.93rem;color:var(--ink-soft);max-width:56ch;line-height:1.55}
+.modal p+p{margin-top:.6rem}
+.modal a{color:var(--oxblood);font-weight:600}
+.modal-actions{margin-top:1.3rem;display:flex;justify-content:flex-end}
 
 /* ---------- profile ---------- */
 .profile{max-width:800px;margin:2.4rem auto;padding:0 1.25rem}
@@ -164,7 +166,7 @@ textarea:focus{outline:2px solid var(--marigold);outline-offset:1px}
 .insight-card .rt{font-size:.9rem;line-height:1.55}
 
 .paragraph-block{max-width:78ch}
-.callout{border-left:6px solid var(--marigold);background:var(--paper);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.15rem 1.3rem}
+.callout{border-left:4px solid var(--oxblood);background:var(--paper);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1.15rem 1.3rem}
 .callout h3{font-family:var(--display);font-size:1.15rem;line-height:1.3;margin-bottom:.45rem}
 .callout .rt{font-size:.95rem;max-width:72ch}
 
@@ -200,7 +202,7 @@ textarea:focus{outline:2px solid var(--marigold);outline-offset:1px}
 .done p+p{margin-top:.4rem;font-size:.95rem}
 .error{color:var(--brick);font-size:.88rem;margin-top:.8rem;line-height:1.5}
 .banner{max-width:var(--maxw);margin:1rem auto 0;padding:0 1.25rem}
-.banner-inner{background:#fbeede;border:1px solid var(--marigold);border-left:6px solid var(--marigold);padding:.85rem 1rem;font-size:.87rem;color:#6a4a12;line-height:1.5}
+.banner-inner{background:var(--paper-deep);border:1px solid var(--rule);border-left:4px solid var(--brick);padding:.85rem 1rem;font-size:.87rem;color:var(--ink);line-height:1.5}
 .foot{border-top:1px solid var(--rule);padding:1.6rem 1.25rem 2.4rem;text-align:center;font-size:.8rem;color:var(--ink-soft);line-height:1.6}
 .foot a{color:var(--oxblood)}
 
@@ -224,14 +226,14 @@ textarea:focus{outline:2px solid var(--marigold);outline-offset:1px}
   .next-actions button{width:100%}
   .next-jump{width:100%}
   .next-jump select{flex:1}
-  .profile-actions button,.notice-card{width:100%}
+  .profile-actions button,.modal{width:100%}
   .section-head h2{font-size:1.32rem;max-width:none}
   .table-block table{font-size:.82rem}
   .strip-inner{font-size:.76rem}
 }
 @media print{
   .masthead{background:none}
-  .strip,.topbar,.spine,.next-bar,.loading,.foot,.entry,.notice,.profile-actions,.context-box,.banner{display:none!important}
+  .strip,.topbar,.spine,.next-bar,.loading,.foot,.entry,.modal-overlay,.profile-actions,.context-box,.banner{display:none!important}
   .report{display:block;max-width:none}
   .section-page{border:none;page-break-after:always;padding:0 0 1.5rem}
   body{background:#fff;font-size:11pt}
@@ -239,6 +241,18 @@ textarea:focus{outline:2px solid var(--marigold);outline-offset:1px}
 </style>
 </head>
 <body>
+
+<div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimer-heading">
+  <div class="modal">
+    <p class="modal-eyebrow">Read this first</p>
+    <h2 id="disclaimer-heading">Disclaimer</h2>
+    <p>This is an early prototype running on a basic LLM with no live search grounding. Market sizes, growth rates and peer numbers are indicative, not reconciled to filings — check anything you'd act on against the primary source.</p>
+    <p>Want the full grounded, sourced version? Write to <a href="mailto:cadevanshsingla@gmail.com">cadevanshsingla@gmail.com</a>.</p>
+    <div class="modal-actions">
+      <button id="disclaimer-ok" type="button">Okay, got it</button>
+    </div>
+  </div>
+</div>
 
 <div class="topbar">
   <div class="topbar-inner">
@@ -274,21 +288,6 @@ textarea:focus{outline:2px solid var(--marigold);outline-offset:1px}
     </div>
     <p class="entry-hint">Any listed or unlisted Indian company works. The first step only identifies it and fixes the industry scope — nothing is researched until you confirm that scope is right.</p>
     <p id="entry-error" class="error" hidden></p>
-  </section>
-
-  <section id="notice" class="notice">
-    <div class="notice-card">
-      <p class="tag">Read this first</p>
-      <h2>This is a demo, not a research product</h2>
-      <p>This is the first working prototype of the Equity Research Desk. It runs on a basic LLM with no live search grounding, because the full version needs paid data and compute I'm not running on a public page.</p>
-      <p>What that means for you:</p>
-      <ul>
-        <li>Market sizes, growth rates and peer numbers are indicative — they are not reconciled to filings.</li>
-        <li>The model can be confidently wrong. Anything you'd act on needs checking against the primary source.</li>
-        <li>What this demo does show is the structure: how a full industry register is scoped, sequenced and built section by section.</li>
-      </ul>
-      <p class="notice-contact">If you're a recruiter, or you'd like to see the full working desk — grounded, sourced and reconciled — write to me at <a href="mailto:cadevanshsingla@gmail.com">cadevanshsingla@gmail.com</a>.</p>
-    </div>
   </section>
 
   <section id="profile" class="profile" hidden>
@@ -438,6 +437,8 @@ ensureSections();
    Entry
    ============================================================ */
 
+$("disclaimer-ok").addEventListener("click", () => { $("disclaimer-modal").hidden = true; });
+
 $("entry-btn").addEventListener("click", identifyCompany);
 $("company-input").addEventListener("keydown", e => { if (e.key === "Enter") identifyCompany(); });
 
@@ -459,7 +460,7 @@ async function identifyCompany(){
 }
 
 function showProfile(p){
-  $("entry").hidden = true; $("notice").hidden = true; $("profile").hidden = false;
+  $("entry").hidden = true; $("profile").hidden = false;
   $("profile-company").textContent = p.company || "—";
   $("profile-oneliner").textContent = p.one_liner || "";
   $("profile-industry").textContent = p.industry || "—";
@@ -474,7 +475,7 @@ function showProfile(p){
 }
 
 $("profile-redo").addEventListener("click", () => {
-  $("profile").hidden = true; $("entry").hidden = false; $("notice").hidden = false; $("company-input").focus();
+  $("profile").hidden = true; $("entry").hidden = false; $("company-input").focus();
 });
 
 $("profile-confirm").addEventListener("click", async () => {
